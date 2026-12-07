@@ -39,8 +39,9 @@ def load_categories(bib_dir, output_file, sections) :
 
         # Replace keywords in filenames by characters that are not allowed in filenames
         character_replacements = {'[slash]':'/', '[colon]': ':', '[interrogation]':'?',
-                                  '[phi]':'φ', '[Delta]':'Δ'}
-        
+                                  '[phi]':'φ', '[Delta]':'Δ',
+                                  '[i_turc]':'ı'}
+
 
         # Titleless articles are put above the others
         if split :
@@ -50,7 +51,7 @@ def load_categories(bib_dir, output_file, sections) :
             for filename in pdf_files:
                 if filename[-5] == ']' : without_title.append(filename)
                 else : with_title.append(filename)
-                
+
             without_title.sort()
             with_title.sort()
             pdf_files = without_title + with_title
@@ -202,7 +203,7 @@ categories = [
 for category in categories :
     bib_dir, output_file, sections = category
     load_categories(bib_dir, output_file, sections)
- 
+
     # create_bib_archive(bib_dir)
 
 
